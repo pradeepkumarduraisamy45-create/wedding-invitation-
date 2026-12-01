@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WedAura – AI Wedding Invitation Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Alex+Brush&family=Sacramento&family=Parisienne&family=Allura&family=Pinyon+Script&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600&family=Tangerine:wght@700&family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Lora:ital,wght@0,500;0,700;1,500&family=Prata&family=Marcellus&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><a class="logo" href="#home"><span>❀</span> WedAura</a>
+<button id="menu" aria-label="Menu">☰</button>
+<nav id="links"><a href="#home">Home</a><a href="#samples">Samples</a><a href="#studio">Create</a><a href="#studio" id="navLocQr">Location QR</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<div id="authNav" class="auth-nav"></div></header>
+<section id="home" class="hero"><div class="petals" id="petals"></div>
+<p class="eyebrow">Digital Wedding Website &amp; Invitation Studio</p><h1>All-in-one wedding invitations &amp; websites built in minutes</h1>
+<p class="hero-sub">Create a tap-to-open wedding invitation and mobile-first wedding website with live countdown, venue maps, photo gallery, RSVP, and guestbook wishes — no app required for your guests.</p>
+<div class="hero-cta"><a class="btn" href="#samples" id="heroStart">Start creating</a><button class="btn ghost" id="heroWeb" type="button">🌐 Preview live website</button></div>
+<div class="hero-badges"><span>✓ Free Sample Gallery</span><span>✓ Sign in with Google to Design</span><span>✓ Instant WhatsApp &amp; HTML Export</span></div></section>
+
+<section id="samples" class="lp-sec">
+<p class="eyebrow">Explore Before You Sign In</p>
+<h2>Sample wedding invitations</h2>
+<p class="lp-lead">Preview real templates and interactive wedding websites below. Sign in with Google to customize text, upload photos, add Location QR, and download.</p>
+<div id="sampleCards" class="sample-grid"></div>
+</section>
+
+<section id="studio">
+<div id="studioGate" class="gate-box">
+  <div class="gate-card">
+    <p class="eyebrow">Designer Studio</p>
+    <h2>Sign in with Google to design your invitation</h2>
+    <p>Explore the sample invitations above freely. Sign in to unlock the full 7-step studio, custom photos &amp; backgrounds, Location QR scanner, and PNG/PDF/Website downloads.</p>
+    <div id="gisGateBtn" class="gis-slot"></div>
+    <button class="g-btn" id="gateGoogleBtn" type="button"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M23.74 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-8.97z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.04 21.2 7.21 24 12 24z"/><path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.53-.39-2.34s.14-1.6.39-2.34V6.22H1.02C.37 7.51 0 8.97 0 11.7s.37 4.19 1.02 5.48l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.66 1.82l3.49-3.49C18.07 1.19 15.3 0 12 0 7.21 0 3.04 2.8 1.02 6.86l4.01 3.14c.98-2.94 3.73-5.25 6.97-5.25z"/></svg><span>Continue with Google</span></button>
+  </div>
+</div>
+<div id="studioMain" hidden>
+<ol class="steps" id="steps"></ol>
+<div class="studio">
+<div class="panel">
+<div class="pane" data-step="0"><h2>1 · Wedding details</h2>
+<form id="form" novalidate>
+<label>Groom's full name<input name="groom" required></label>
+<label>Bride's full name<input name="bride" required></label>
+<div class="row"><label>Wedding date<input type="date" name="date" required></label><label>Time<input type="time" name="time" required></label></div>
+<label>Venue<input name="venue" required></label>
+<label>Full address<input name="address" required></label>
+<div class="loc-opt">
+  <label class="chk"><input type="checkbox" id="locQr"><span>📍 Show Location Scanner (QR) on invitation (optional)</span></label>
+  <div class="map-picker">
+    <div class="row"><input id="mapSearch" placeholder="Search venue on Google Maps…"><button class="btn sm" id="mapSearchBtn" type="button">Search</button></div>
+    <div class="map-actions">
+      <button class="btn ghost sm" id="useMyLoc" type="button">📍 Current location</button>
+      <a class="btn ghost sm" id="openGmaps" href="https://maps.google.com" target="_blank" rel="noopener">🌐 Open Google Maps</a>
+    </div>
+    <div id="mapResults" class="map-res" hidden></div>
+    <iframe id="gmapFrame" class="gmap-prev" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps venue preview"></iframe>
+    <input name="mapUrl" id="mapUrl" placeholder="Or paste Google Maps link / coordinates (lat, lng)">
+  </div>
+</div>
+<div class="row"><label>Reception date<input type="date" name="rdate"></label><label>Time<input type="time" name="rtime"></label></div>
+<label>Reception venue (optional)<input name="rvenue"></label>
+<label>Groom's parents (optional)<input name="gparents"></label>
+<label>Bride's parents (optional)<input name="bparents"></label>
+<label>Contact number (optional)<input name="phone" type="tel"></label>
+<label>Message <button type="button" class="link" id="suggest">✨ Suggest</button><textarea name="message" rows="3"></textarea></label>
+<details class="more-opts"><summary>✨ Wedding website extras (events, guest, gift)</summary>
+<label>Guest greeting name (optional)<input name="guest" placeholder="e.g. Dear Family & Friends"></label>
+<div class="row"><label>Extra event (optional)<input name="event2" placeholder="e.g. Mehendi / Sangeet"></label><label>Time<input name="event2time" type="time"></label></div>
+<label>Extra event venue (optional)<input name="event2venue" placeholder="e.g. Poolside Courtyard"></label>
+<label>Gift / UPI ID or note (optional)<input name="upi" placeholder="e.g. arjunmeera@upi or Your presence is our gift"></label>
+</details>
+<p class="err" id="err"></p></form></div>
+
+<div class="pane" data-step="1"><h2>2 · Choose a template</h2>
+<div class="chips tpl-cats" id="tplCats"></div>
+<div class="row"><input id="tplPrompt" placeholder="Describe your theme (e.g. tropical beach sunset)"><button class="btn" id="tplGen" type="button">✨ AI templates</button></div>
+<p class="err" id="tplErr"></p>
+<div class="grid" id="tpls"></div></div>
+
+<div class="pane" data-step="2"><h2>3 · Couple photo</h2>
+<div id="drop" class="drop">Drag &amp; drop a photo or click to upload<input type="file" id="file" accept="image/*" hidden></div>
+<div id="photoCtl" hidden>
+<label>Zoom<input type="range" id="pz" min="50" max="250" value="100"></label>
+<label>Left / right<input type="range" id="px" min="-100" max="100" value="0"></label>
+<label>Up / down<input type="range" id="py" min="-100" max="100" value="0"></label>
+<label>Frame<select id="pf"><option value="circle">Circle</option><option value="arch">Arch</option><option value="oval">Oval</option><option value="square">Square</option><option value="heart">Heart</option></select></label>
+<label>Effect<select id="pe"><option value="none">None</option><option value="warm">Warm</option><option value="bw">Black &amp; white</option><option value="soft">Soft glow</option></select></label>
+<button class="btn ghost" id="rmPhoto" type="button">Remove photo</button></div>
+<h3>Wedding website photo album (optional)</h3>
+<div id="galDrop" class="drop small-drop">Add couple / pre-wedding photos (up to 6)<input type="file" id="galFile" accept="image/*" multiple hidden></div>
+<div id="galList" class="gal-grid"></div></div>
+
+<div class="pane" data-step="3"><h2>4 · Background &amp; image</h2>
+<div id="bgDrop" class="drop small-drop">Upload your own background image (click or drop)<input type="file" id="bgFile" accept="image/*" hidden></div>
+<div id="bgCtl" class="sub-box" hidden>
+<label>Image space around text <span class="val" id="bgSpaceVal">16%</span><input type="range" id="bgSpace" min="5" max="26" value="16"></label>
+<div class="row">
+<label>Text card placement<select id="bgPos"><option value="center">Center</option><option value="bottom">Lower (more top image)</option><option value="top">Upper (more bottom image)</option></select></label>
+<label>Text backdrop<select id="bgGlass"><option value="frosted">Soft frosted</option><option value="tint">Soft dark/light tint</option><option value="none">Transparent</option></select></label>
+</div>
+<div id="bgImgCtl" hidden>
+<label>Background zoom <span class="val" id="bgZoomVal">100%</span><input type="range" id="bgZoom" min="100" max="200" value="100"></label>
+<div class="row">
+<label>Focus left / right<input type="range" id="bgX" min="0" max="100" value="50"></label>
+<label>Focus up / down<input type="range" id="bgY" min="0" max="100" value="50"></label>
+</div>
+</div>
+<button class="btn ghost" id="rmBg" type="button">Reset background</button>
+</div>
+<h3>AI background</h3>
+<label>Describe the look<textarea id="aiPrompt" rows="2">Tropical sunset beach wedding background, gentle turquoise waves, golden shore, palm leaves border</textarea></label>
+<label>Style<select id="aiStyle"><option>Traditional</option><option>Modern</option><option>Beach &amp; Coastal</option></select></label>
+<button class="btn" id="gen" type="button">✨ Generate with AI</button>
+<p class="err" id="genErr"></p>
+<h3>Built-in backgrounds</h3><div class="grid small" id="bgs"></div>
+<h3>AI Design Assistant</h3>
+<div class="row"><input id="assist" placeholder="e.g. tropical beach sunset or royal gold"><button class="btn" id="assistGo" type="button">Apply</button></div></div>
+
+<div class="pane" data-step="4"><h2>5 · Customize</h2>
+<label>Font<select id="font"></select></label>
+<label>Font size <input type="range" id="size" min="14" max="30" value="20"></label>
+<div class="row"><label>Text color<input type="color" id="color"></label><label>Card color<input type="color" id="bgc"></label></div>
+<label>Alignment<select id="align"><option>center</option><option>left</option><option>right</option></select></label>
+<div class="row"><label>Border<select id="border"><option value="double">Double</option><option value="solid">Solid</option><option value="none">None</option></select></label>
+<label>Border color<input type="color" id="bcolor"></label></div>
+<label>Decoration<select id="deco">
+<option value="">None</option>
+<option value="❀">Floral ❀</option>
+<option value="✦">Star ✦</option>
+<option value="❖">Diamond ❖</option>
+<option value="❦">Leaf ❦</option>
+<option value="◆">Deco ◆</option>
+<option value="❁">Mandala ❁</option>
+<option value="🐚">Seashell 🐚</option>
+<option value="🌊">Waves 🌊</option>
+<option value="☀">Sun ☀</option>
+<option value="🌴">Palm 🌴</option>
+<option value="ॐ">Om ॐ</option>
+<option value="✝">Cross ✝</option>
+<option value="☪">Crescent ☪</option>
+</select></label>
+<div class="row"><button class="btn ghost" id="undo" type="button">↶ Undo</button><button class="btn ghost" id="redo" type="button">↷ Redo</button><button class="btn ghost" id="reset" type="button">Reset</button></div></div>
+
+<div class="pane" data-step="5"><h2>6 · Preview format</h2>
+<div class="chips" id="fmts"></div><p class="hint">Use the card on the right. Move on to download &amp; share.</p></div>
+
+<div class="pane" data-step="6"><h2>7 · Download &amp; share</h2>
+<div class="stack"><button class="btn" id="page">🌐 Open Wedding Website</button><button class="btn ghost" id="dlSite">Download Wedding Website (.html)</button><button class="btn" data-dl="png">Download PNG</button><button class="btn ghost" data-dl="jpg">Download JPG</button><button class="btn ghost" data-dl="pdf">Download PDF</button>
+<button class="btn ghost" id="wa">Share on WhatsApp</button><button class="btn ghost" id="copy">Copy invitation link</button><button class="btn ghost" id="save">Save design</button></div></div>
+
+<div class="nav2"><button class="btn ghost" id="prev">Back</button><button class="btn" id="next">Next</button></div>
+</div>
+<div class="preview"><div id="wrap"><div id="card"></div><div class="pbar"><button class="btn ghost sm" id="toggleCover" type="button">✉ Tap-to-Open Preview</button><button class="btn ghost sm" id="gifToggle" type="button">✨ GIF Shimmer: On</button><button class="btn sm" id="openWebBtn" type="button">🌐 Full Website</button><div class="len-ctl"><button type="button" id="lenDec" aria-label="Shorter length">−</button><label>Length <span id="cardLenVal">150%</span><input type="range" id="cardLen" min="65" max="175" value="150"></label><button type="button" id="lenInc" aria-label="Taller length">+</button></div></div></div><div class="loader" id="loader" hidden><i></i>Painting your invitation…</div></div>
+</div></div></section>
+
+<section id="features" class="lp-sec">
+<p class="eyebrow">Everything In One Link</p>
+<h2>Designed for modern couples &amp; mobile guests</h2>
+<p class="lp-lead">Instead of sending plain static flyers, share an interactive wedding invitation and complete mobile wedding website in minutes.</p>
+<div class="feat-grid">
+  <article class="feat-card"><i>💌</i><h3>Tap-to-Open Envelope</h3><p>Guests tap the center seal to swing open the animated doors and reveal your invitation with gentle sparkle shimmer.</p></article>
+  <article class="feat-card"><i>⏳</i><h3>Countdown &amp; Schedule</h3><p>Live Days-Hours-Mins-Secs countdown alongside a clear timeline for pre-wedding events, ceremony, and reception.</p></article>
+  <article class="feat-card"><i>📍</i><h3>Interactive Venue Maps</h3><p>Embedded Google Maps preview and one-tap directions button so every guest reaches the hall effortlessly.</p></article>
+  <article class="feat-card"><i>🖼️</i><h3>Photo Album &amp; Lightbox</h3><p>Showcase your couple portrait and up to 6 engagement or pre-wedding photos with a tap-to-zoom lightbox viewer.</p></article>
+  <article class="feat-card"><i>✅</i><h3>Instant Guest RSVP</h3><p>Collect attendance confirmations, guest counts, and arrival or dietary notes right on the mobile invitation page.</p></article>
+  <article class="feat-card"><i>✍️</i><h3>Digital Wishes Wall</h3><p>Friends and family can leave blessings and congratulatory notes directly on your wedding website guestbook.</p></article>
+  <article class="feat-card"><i>🎵</i><h3>Music &amp; Gift Box</h3><p>Built-in ambient music toggle and an optional UPI / gift blessing card with one-tap copy for guests.</p></article>
+  <article class="feat-card"><i>🎨</i><h3>Switch Templates Anytime</h3><p>Preview Gen-Z, Floral Garland, Floral Frame, Beach &amp; Coastal, or Royal designs without re-entering your details.</p></article>
+</div></section>
+
+<section id="how" class="lp-sec lp-alt">
+<p class="eyebrow">3 Simple Steps</p>
+<h2>From details to a shareable wedding website</h2>
+<div class="how-grid">
+  <div class="how-step"><span>1</span><h3>Add Your Story</h3><p>Fill in names, dates, venues, and upload your couple photos or custom background image.</p></div>
+  <div class="how-step"><span>2</span><h3>Pick Your Aesthetic</h3><p>Choose from Floral Garland, Floral Frame, Gen-Z Trendy, Beach &amp; Coastal, or Royal styles — or generate with AI.</p></div>
+  <div class="how-step"><span>3</span><h3>Share Anywhere</h3><p>Open or download your full interactive wedding website (.html), copy a WhatsApp link, or export PNG/JPG/PDF.</p></div>
+</div></section>
+
+<section id="faq" class="lp-sec">
+<p class="eyebrow">Quick Answers</p>
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details open><summary>Do my guests need to install any app to view the invitation?</summary><p>No. Both the shareable link and the downloaded wedding website open directly in any mobile or desktop browser.</p></details>
+  <details><summary>Can I change templates later without losing my entered details?</summary><p>Yes. Switching templates, backgrounds, or fonts preserves all your couple names, dates, venue info, and photos.</p></details>
+  <details><summary>How do personalized guest greetings work?</summary><p>Add a default greeting in Step 1 or append <code>?guest=Name</code> to your wedding website URL so the page greets each guest personally.</p></details>
+  <details><summary>What formats can I download or share?</summary><p>You can export high-resolution PNG, JPG, or PDF invitation cards, copy a shareable WhatsApp link, or download a complete self-contained <code>.html</code> wedding website.</p></details>
+</div></section>
+
+<section id="about" class="info"><h2>About WedAura</h2><p>WedAura combines hand-crafted floral, Gen-Z, and coastal templates with custom &amp; AI-generated backgrounds so couples can launch both a crisp invitation card and an interactive wedding website in minutes.</p><a class="btn" href="#studio">Create your invitation</a></section>
+<section id="contact" class="info"><h2>Contact</h2><p>Email: <a href="mailto:pradeepkumarduraisamy45@gmail.com">pradeepkumarduraisamy45@gmail.com</a></p></section>
+<footer>© WedAura · Digital Wedding Invitations &amp; Websites</footer>
+<div id="gModal" class="g-modal" hidden>
+  <form id="gForm" class="g-dialog">
+    <div class="g-head"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#4285F4" d="M23.74 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-8.97z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.04 21.2 7.21 24 12 24z"/><path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.53-.39-2.34s.14-1.6.39-2.34V6.22H1.02C.37 7.51 0 8.97 0 11.7s.37 4.19 1.02 5.48l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.66 1.82l3.49-3.49C18.07 1.19 15.3 0 12 0 7.21 0 3.04 2.8 1.02 6.86l4.01 3.14c.98-2.94 3.73-5.25 6.97-5.25z"/></svg><strong>Sign in with Google</strong></div>
+    <p class="hint">Sign in to unlock the WedAura invitation designer. (Add <code>GOOGLE_CLIENT_ID</code> in <code>.env</code> for live Google OAuth.)</p>
+    <label>Your name<input id="gName" required placeholder="e.g. Priya Sharma" value="Priya Sharma"></label>
+    <label>Google email<input id="gEmail" type="email" required placeholder="e.g. priya@gmail.com" value="priya@gmail.com"></label>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn ghost" id="gCancel">Cancel</button><button type="submit" class="btn">Continue</button></div>
+  </form>
+</div>
+<canvas id="confetti"></canvas>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="app.js"></script></body></html>
