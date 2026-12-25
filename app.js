@@ -1463,8 +1463,14 @@ $('#sampleCards').onclick = e => {
 const GOOGLE_ICON = '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M23.74 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-8.97z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.04 21.2 7.21 24 12 24z"/><path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.53-.39-2.34s.14-1.6.39-2.34V6.22H1.02C.37 7.51 0 8.97 0 11.7s.37 4.19 1.02 5.48l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.66 1.82l3.49-3.49C18.07 1.19 15.3 0 12 0 7.21 0 3.04 2.8 1.02 6.86l4.01 3.14c.98-2.94 3.73-5.25 6.97-5.25z"/></svg>';
 
 function completeSignIn(user) {
-  currentUser = user;
-  try { localStorage.setItem('wedaura-user', JSON.stringify(user)); } catch {}
+  const email = (user.email || '').trim();
+  const cleanUser = { email, picture: user.picture || '' };
+  currentUser = cleanUser;
+  try {
+    localStorage.setItem('wedaura-user', JSON.stringify(cleanUser));
+    const list = JSON.parse(localStorage.getItem('wedaura-accounts') || '[]').filter(e => e !== email);
+    if (email) localStorage.setItem('wedaura-accounts', JSON.stringify([email, ...list].slice(0, 4)));
+  } catch {}
   $('#gModal').hidden = true;
   renderAuth();
   if (pendingTplIdx !== null) {
@@ -1480,10 +1486,11 @@ function completeSignIn(user) {
 function renderAuth() {
   const nav = $('#authNav');
   if (currentUser) {
+    const label = currentUser.email || currentUser.name || 'User';
     const av = currentUser.picture
       ? `<img src="${esc(currentUser.picture)}" alt="">`
-      : `<span class="user-av">${esc((currentUser.name || 'U')[0].toUpperCase())}</span>`;
-    nav.innerHTML = `<div class="user-pill">${av}<span>${esc(currentUser.name || currentUser.email)}</span><button type="button" id="signOutBtn">Sign out</button></div>`;
+      : `<span class="user-av">${esc(label[0].toUpperCase())}</span>`;
+    nav.innerHTML = `<div class="user-pill">${av}<span>${esc(label)}</span><button type="button" id="signOutBtn">Sign out</button></div>`;
     $('#signOutBtn').onclick = () => {
       currentUser = null;
       try { localStorage.removeItem('wedaura-user'); } catch {}
@@ -1509,24 +1516,49 @@ function decodeJwtPayload(token) {
   return JSON.parse(decodeURIComponent(escape(atob(part))));
 }
 
+function renderSavedAccounts() {
+  const box = $('#gSavedList');
+  if (!box) return;
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem('wedaura-accounts') || '[]'); } catch {}
+  box.innerHTML = list.map(em => `<button type="button" class="g-acct" data-em="${esc(em)}"><i>${esc(em[0].toUpperCase())}</i><span>${esc(em)}</span></button>`).join('');
+}
+
+let oauthTokenClient = null;
 function startGoogleLogin() {
+  if (googleClientId && oauthTokenClient) {
+    oauthTokenClient.requestAccessToken({ prompt: 'select_account' });
+    return;
+  }
   if (googleClientId && window.google?.accounts?.id) {
     google.accounts.id.prompt();
     $('#studio').scrollIntoView({ behavior: 'smooth' });
     return;
   }
+  renderSavedAccounts();
+  $('#gEmail').value = '';
   $('#gModal').hidden = false;
-  $('#gName').focus();
+  $('#gEmail').focus();
 }
 
+$('#loginForm').onsubmit = e => {
+  e.preventDefault();
+  const email = $('#loginEmail').value.trim(), pass = $('#loginPass').value;
+  if (!email || !pass) return;
+  completeSignIn({ email, picture: '' });
+};
+$('#gSavedList').onclick = e => {
+  const btn = e.target.closest('button[data-em]');
+  if (btn) completeSignIn({ email: btn.dataset.em, picture: '' });
+};
 $('#gateGoogleBtn').onclick = startGoogleLogin;
 $('#gCancel').onclick = () => { $('#gModal').hidden = true; pendingTplIdx = null; };
 $('#gModal').onclick = e => { if (e.target === $('#gModal')) { $('#gModal').hidden = true; pendingTplIdx = null; } };
 $('#gForm').onsubmit = e => {
   e.preventDefault();
-  const name = $('#gName').value.trim(), email = $('#gEmail').value.trim();
-  if (!name || !email) return;
-  completeSignIn({ name, email, picture: '' });
+  const email = $('#gEmail').value.trim();
+  if (!email) return;
+  completeSignIn({ email, picture: '' });
 };
 
 async function initGoogleAuth() {
@@ -1545,11 +1577,27 @@ async function initGoogleAuth() {
       callback: resp => {
         try {
           const p = decodeJwtPayload(resp.credential);
-          completeSignIn({ name: p.name || p.email, email: p.email, picture: p.picture || '' });
+          completeSignIn({ email: p.email, picture: p.picture || '' });
         } catch {}
       }
     });
-    google.accounts.id.renderButton($('#gisGateBtn'), { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with' });
+    if (window.google?.accounts?.oauth2?.initTokenClient) {
+      oauthTokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: googleClientId,
+        scope: 'email',
+        callback: async resp => {
+          if (!resp || !resp.access_token) return;
+          try {
+            const u = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+              headers: { Authorization: `Bearer ${resp.access_token}` }
+            });
+            const info = await u.json();
+            if (info.email) completeSignIn({ email: info.email, picture: info.picture || '' });
+          } catch {}
+        }
+      });
+    }
+    google.accounts.id.renderButton($('#gisGateBtn'), { theme: 'outline', size: 'large', shape: 'rectangular', width: 260 });
     $('#gateGoogleBtn').hidden = true;
   };
   setupGis();
