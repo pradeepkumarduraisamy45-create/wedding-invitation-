@@ -29,7 +29,6 @@ const MIME = {
 };
 
 const publicDir = path.join(__dirname, 'public');
-const apiConfig = require('./api/config');
 const apiGenerate = require('./api/generate');
 
 function wrapRes(res) {
@@ -66,7 +65,6 @@ const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
   wrapRes(res);
 
-  if (urlPath === '/api/config') return apiConfig(req, res);
   if (urlPath === '/api/generate') {
     try {
       req.body = req.method === 'POST' ? await readJson(req) : {};

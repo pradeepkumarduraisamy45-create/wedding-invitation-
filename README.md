@@ -2,7 +2,7 @@
 
 ## Run locally (zero npm install needed)
 1. Install Node 18+.
-2. Optional: copy `.env.example` to `.env` and add `OPENAI_API_KEY` and/or `GOOGLE_CLIENT_ID`.
+2. Optional: copy `.env.example` to `.env` and add `OPENAI_API_KEY`.
 3. Run `npm start` (or `node server.js`) → open http://localhost:3000.
 
 ## Deploy to Vercel (Step-by-Step)
@@ -14,8 +14,7 @@
    - **Output Directory**: leave default / `public` (matches `"outputDirectory": "public"`).
 3. Under **Environment Variables** (optional):
    - `OPENAI_API_KEY`: enables AI background generation (`/api/generate`).
-   - `GOOGLE_CLIENT_ID`: enables live Google Identity Services Sign-In (`/api/config`).
-4. Click **Deploy**. Vercel serves `public/` statically from CDN and runs `api/generate.js` and `api/config.js` as serverless functions.
+4. Click **Deploy**. Vercel serves `public/` statically from CDN and runs `api/generate.js` as a serverless function.
 
 ## Structure
-`public/` (`index.html`, `style.css`, `app.js`) · `api/` (`generate.js`, `config.js`) · `server.js` · `vercel.json`
+`public/` (`index.html`, `style.css`, `app.js`) · `api/generate.js` · `server.js` · `vercel.json`
